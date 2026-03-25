@@ -1,4 +1,5 @@
 // Polyfill för Node v24 + TFJS
+
 if (!require('util').isNullOrUndefined) {
   require('util').isNullOrUndefined = function(arg) {
     return arg === null || arg === undefined;
@@ -10,7 +11,8 @@ const multer = require('multer');
 const cors = require('cors');
 const tf = require('@tensorflow/tfjs-node');
 const mobilenet = require('@tensorflow-models/mobilenet');
-
+// För performance.now()
+const { performance } = require('perf_hooks');
 
 const app = express();
 app.use(cors());
@@ -28,7 +30,8 @@ loadModel();
 app.post('/analyze/classify', upload.single('image'), async (req, res) => {
     try {
         if (!req.file) return res.status(400).send('No image');
-        const start = Date.now();
+
+        const start = performance.now();
 
         // Konvertera bilden till en Tensor
         const imageTensor = tf.node.decodeImage(req.file.buffer, 3);
@@ -39,12 +42,12 @@ app.post('/analyze/classify', upload.single('image'), async (req, res) => {
         // Städa upp minnet
         imageTensor.dispose();
 
-        const duration = Date.now() - start;
+        const duration = performance.now() - start;
 
         res.json({
             type: 'classification',
             predictions: predictions,
-            processingTimeMs: duration
+            processingTimeMs: duration // millisekunder med decimaler
         });
 
     } catch (error) {
