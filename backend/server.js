@@ -42,12 +42,12 @@ app.post('/analyze/classify', upload.single('image'), async (req, res) => {
         // Städa upp minnet
         imageTensor.dispose();
 
-        const duration = performance.now() - start;
+        const processingTime = performance.now() - start;
 
         res.json({
             type: 'classification',
             predictions: predictions,
-            processingTimeMs: duration // millisekunder med decimaler
+            processingTimeMs: processingTime
         });
 
     } catch (error) {
