@@ -1,5 +1,4 @@
 // Polyfill för Node v24 + TFJS
-
 if (!require('util').isNullOrUndefined) {
   require('util').isNullOrUndefined = function(arg) {
     return arg === null || arg === undefined;
@@ -8,14 +7,12 @@ if (!require('util').isNullOrUndefined) {
 
 const express = require('express');
 const multer = require('multer');
-const cors = require('cors');
 const tf = require('@tensorflow/tfjs-node');
 const mobilenet = require('@tensorflow-models/mobilenet');
 // För performance.now()
 const { performance } = require('perf_hooks');
 
-const app = express();
-app.use(cors());
+const router = express.Router();
 const upload = multer({ storage: multer.memoryStorage() });
 
 let model = null;
@@ -27,7 +24,7 @@ async function loadModel() {
 }
 loadModel();
 
-app.post('/analyze/classify', upload.single('image'), async (req, res) => {
+router.post('/classify', upload.single('image'), async (req, res) => {
     try {
         if (!req.file) return res.status(400).send('No image');
 
@@ -56,4 +53,4 @@ app.post('/analyze/classify', upload.single('image'), async (req, res) => {
     }
 });
 
-app.listen(3000, () => console.log('Backend is running at http://localhost:3000'));
+module.exports = router;

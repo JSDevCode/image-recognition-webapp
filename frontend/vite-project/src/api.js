@@ -5,6 +5,8 @@ export const handleBackendTest = async (image, setResults) => {
   const formData = new FormData();
   formData.append("image", image);
 
+  try {
+
   const res = await fetch("http://localhost:3000/analyze/classify", {
     method: "POST",
     body: formData,
@@ -20,4 +22,9 @@ export const handleBackendTest = async (image, setResults) => {
     ...prev,
     backend: { ...data, roundtripTime },
   }));
+
+  } catch (error) {
+  console.error("Network or Server Error:", error);
+  }
+
 };
