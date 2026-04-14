@@ -31,7 +31,7 @@ npm install
 Open a second terminal, navigate to the frontend folder and install dependencies:
 
 ```
-cd frontend
+cd frontend/vite-project
 npm install
 ```
 
@@ -42,6 +42,7 @@ npm install
 In the backend terminal, run:
 
 ```
+cd backend
 node app.js
 ```
 
@@ -52,6 +53,7 @@ The server will start at http://localhost:3000.
 In the frontend terminal, run:
 
 ```
+cd frontend/vite-project
 npm run dev
 ```
 
