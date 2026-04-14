@@ -12,5 +12,5 @@ app.use(express.json());
 app.use('/analyze', inferenceRoutes);
 
 app.listen(3000, () => {
-  console.log('Backend is running at http://localhost:3000');
+    console.log('Backend is running at http://localhost:3000');
 });

@@ -1,8 +1,8 @@
 // Polyfill för Node v24 + TFJS
 if (!require('util').isNullOrUndefined) {
-  require('util').isNullOrUndefined = function(arg) {
-    return arg === null || arg === undefined;
-  };
+    require('util').isNullOrUndefined = function(arg) {
+        return arg === null || arg === undefined;
+    };
 }
 
 const express = require('express');
@@ -26,7 +26,7 @@ loadModel();
 
 router.post('/classify', upload.single('image'), async (req, res) => {
     try {
-        if (!req.file) return res.status(400).send('No image');
+        if (!req.file) {return res.status(400).send('No image');}
 
         const start = performance.now();
 
@@ -46,7 +46,6 @@ router.post('/classify', upload.single('image'), async (req, res) => {
             predictions: predictions,
             processingTimeMs: processingTime
         });
-
     } catch (error) {
         console.error(error);
         res.status(500).send('Backend error: ' + error.message);
