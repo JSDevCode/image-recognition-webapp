@@ -1,0 +1,41 @@
+.controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+
+select {
+  padding: 6px 30px 6px 10px; /* Mer utrymme till höger för pilen */
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  width: auto;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+
+select:focus {
+  outline: none;
+  border-color: #a0cdfd;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+
+.controls button {
+  padding: 8px 12px;
+  background-color: transparent;
+  color: #333;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+
+.controls button:hover {
+    background-color: #f0f0f0;
+}
