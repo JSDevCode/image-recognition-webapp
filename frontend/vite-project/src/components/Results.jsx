@@ -14,20 +14,31 @@ export default function Results({ results }) {
 
   return (
     <div className="results">
-      <h3>Backend</h3>
-      {results.backend && (
-        <>
-          {results.backend?.predictions &&
-            renderPredictions(results.backend.predictions)}
-          <p>Processing: {results.backend.processingTimeMs.toFixed(0)} ms</p>
-          <p>Roundtrip: {results.backend.roundtripTime.toFixed(0)} ms</p>
-        </>
-      )}
-
-      <h3>Frontend</h3>
-      {results.frontend?.predictions &&
-        renderPredictions(results.frontend.predictions)}
-      {results.frontend && <p>Time: {results.frontend.time.toFixed(0)} ms</p>}
+      <div className="column">
+        <h3>Frontend</h3>
+        {results.frontend?.predictions &&
+          renderPredictions(results.frontend.predictions)}
+        {results.frontend && (
+          <p className="time-results">
+            Time: {results.frontend.time.toFixed(0)} ms
+          </p>
+        )}
+      </div>
+      <div className="column">
+        <h3>Backend</h3>
+        {results.backend && (
+          <>
+            {results.backend?.predictions &&
+              renderPredictions(results.backend.predictions)}
+            <p className="time-results">
+              Processing time: {results.backend.processingTimeMs.toFixed(0)} ms
+            </p>
+            <p className="time-results">
+              End-to-end latency: {results.backend.roundtripTime.toFixed(0)} ms
+            </p>
+          </>
+        )}
+      </div>
     </div>
   );
 }

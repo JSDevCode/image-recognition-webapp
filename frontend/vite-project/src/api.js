@@ -16,7 +16,7 @@ export const handleBackendTest = async (image, setResults) => {
   const roundtripTime = performance.now() - start;
 
   console.log("Backend answer: ", data);
-  console.log("Backend total time (Roundtrip):", roundtripTime.toFixed(2));
+  console.log("Backend total time (End-to-end latency):", roundtripTime.toFixed(2));
 
   setResults((prev) => ({
     ...prev,
